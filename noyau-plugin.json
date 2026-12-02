@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 1,
+  "id": "noyau-calendar",
+  "name": "Calendrier",
+  "version": "2.0.0",
+  "description": "Agenda des tâches à échéance, abonnements iCal partageables entre comptes et export .ics.",
+  "author": { "name": "Noyau" },
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/getnoyau/noyau-calendar",
+  "noyau": ">=0.286.0",
+  "availability": "members",
+  "icon": "icon.svg",
+  "categories": ["organisation"],
+  "permissions": ["todos:read", "todos:write", "projects:read", "network:*", "storage:shared", "sharing"],
+  "server": "server.js",
+  "contributes": {
+    "views": [
+      { "id": "calendar", "title": "Calendrier", "subtitle": "Agenda et échéances", "icon": "calendar", "nav": "sidebar", "kind": "frame", "entry": "ui/index.html", "aliases": ["calendar"] }
+    ],
+    "tools": [
+      {
+        "name": "calendar",
+        "description": "Agenda : événements des abonnements iCal et tâches à échéance sur les N prochains jours (7 par défaut).",
+        "inputSchema": { "type": "object", "properties": { "days": { "type": "integer", "minimum": 1, "maximum": 90 } } }
+      }
+    ],
+    "offline": {
+      "views": ["calendar"],
+      "routes": ["/events"],
+      "actions": ["add_subscription", "update_subscription", "remove_subscription"]
+    }
+  }
+}
