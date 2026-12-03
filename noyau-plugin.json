@@ -7,7 +7,7 @@
   "author": { "name": "Noyau" },
   "license": "AGPL-3.0-only",
   "homepage": "https://github.com/getnoyau/noyau-calendar",
-  "noyau": ">=0.286.0",
+  "noyau": ">=0.288.0",
   "availability": "members",
   "icon": "icon.svg",
   "categories": ["organisation"],
